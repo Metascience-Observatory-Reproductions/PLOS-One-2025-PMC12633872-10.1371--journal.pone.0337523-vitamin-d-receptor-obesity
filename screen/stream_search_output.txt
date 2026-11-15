@@ -1,0 +1,5 @@
+Cases     HDL-C        (not reproduced): best rank correlation normal stream -0.354 at offset 1224; uniform stream +0.390 at offset 1591
+Cases     serum-vit D  (not reproduced): best rank correlation normal stream -0.344 at offset 243; uniform stream -0.342 at offset 349
+Controls  serum-vit D  (not reproduced): best rank correlation normal stream -0.373 at offset 4140; uniform stream -0.330 at offset 4921
+Cases     LDL-C        (reproduced (control)): best rank correlation normal stream +1.000 at offset 1860; uniform stream +0.344 at offset 4969
+Controls  LDL-C        (reproduced (control)): best rank correlation normal stream +1.000 at offset 1134; uniform stream -0.318 at offset 3842
