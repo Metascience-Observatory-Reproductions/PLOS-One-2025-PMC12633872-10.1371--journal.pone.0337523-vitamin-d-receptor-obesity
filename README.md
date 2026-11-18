@@ -33,22 +33,35 @@ What the paper says about it:
 
 ```python
 import numpy as np
-z = np.random.RandomState(42).standard_normal(2232)     # same numbers as np.random.normal(0, 1, ...)
 
-# Controls (n = 126): each column reads the next 126 draws, from z[630:]
-age_ctrl = np.clip(np.round(38.00 + 17.97 * z[630:756]), 18, 65)
-tc_ctrl  = np.round(5.01 + 0.92 * z[756:882], 3)
-tg_ctrl  = np.round(1.09 + 0.51 * z[882:1008], 3)        # 124 of 126 rows
-hdl_ctrl = np.round(1.38 + 0.41 * z[1008:1134], 3)
-ldl_ctrl = np.round(2.85 + 0.89 * z[1134:1260], 3)
-vdr_ctrl = np.round(5.03 + 0.46 * z[1386:1512], 3)       # z[1260:1386] is not matched (serum-vit D?)
+# One seeded stream: 2232 standard-normal draws, read in order (positions 0-2231).
+# Each column below is a + b * z over its own block of consecutive draws.
+z = np.random.RandomState(42).standard_normal(2232)
 
-# Cases (n = 124): columns from z[1488:], stored unrounded
-age_case = np.clip(np.round(40.01 + 13.02 * z[1488:1612]), 18, 65)
-tc_case  = 5.95 + 1.06 * z[1612:1736]
-tg_case  = np.maximum(1.41 + 3.06 * z[1736:1860], 0.01)
-ldl_case = 3.29 + 0.68 * z[1860:1984]
-vdr_case = 2.51 + 0.36 * z[2108:2232]                    # z[1984:2108] is not matched
+# Controls (n = 126): draws 0-629 are not used by any column; columns start at 630
+age_ctrl = np.clip(np.round(38.00 + 17.97 * z[630:756]), 18, 65)    # Controls Age, held at 18-65
+tc_ctrl  = np.round(5.01 + 0.92 * z[756:882], 3)                    # Controls Total cholesterol
+tg_ctrl  = np.round(1.09 + 0.51 * z[882:1008], 3)                   # Controls Triglyceride (124 of 126 rows published)
+hdl_ctrl = np.round(1.38 + 0.41 * z[1008:1134], 3)                  # Controls HDL-C
+ldl_ctrl = np.round(2.85 + 0.89 * z[1134:1260], 3)                  # Controls LDL-C
+# draws 1260-1385 would fit Controls serum-vit D, which these draws do not reproduce
+vdr_ctrl = np.round(5.03 + 0.46 * z[1386:1512], 3)                  # Controls VDR
+
+# Cases (n = 124): columns start at 1488 and are stored unrounded
+age_case = np.clip(np.round(40.01 + 13.02 * z[1488:1612]), 18, 65)  # Cases Age, held at 18-65
+tc_case  = 5.95 + 1.06 * z[1612:1736]                               # Cases Total cholesterol
+tg_case  = np.maximum(1.41 + 3.06 * z[1736:1860], 0.01)             # Cases Triglyceride, held at 0.01
+ldl_case = 3.29 + 0.68 * z[1860:1984]                               # Cases LDL-C
+# draws 1984-2107 are not matched by any published column
+vdr_case = 2.51 + 0.36 * z[2108:2232]                               # Cases VDR
+
+for name, col in [('Controls Age', age_ctrl), ('Controls Total cholesterol', tc_ctrl),
+                  ('Controls Triglyceride', tg_ctrl), ('Controls HDL-C', hdl_ctrl),
+                  ('Controls LDL-C', ldl_ctrl), ('Controls VDR', vdr_ctrl),
+                  ('Cases Age', age_case), ('Cases Total cholesterol', tc_case),
+                  ('Cases Triglyceride', tg_case), ('Cases LDL-C', ldl_case),
+                  ('Cases VDR', vdr_case)]:
+    print(name, col[:3])                                            # first three rows of each column
 ```
 
 - **Parameters.** `a` and `b` are the roundest values that reproduce every row of the column (as in `np.random.normal(a, b)`). Cases values agree with the draws to within 1e-15 (full double precision, 620 cells); Controls values agree after rounding to the stored 3 decimals.
