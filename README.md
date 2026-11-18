@@ -13,6 +13,10 @@
 Annur Ferdous, Munira Jahan Raisa, Md Hijbullah, Nafiz Imtiaz Siam, Shatabdy Barua Trisha, Sadia Biswas Mumu, Md Aminul Haque, Javed Ibne Hasan, Muhammed Mahfuzur Rahman, Md Shaki Mostaid. "Downregulation of serum vitamin D receptor level, serum 25-hydroxyvitamin D, and association of vitamin D receptor gene polymorphisms ApaI and TaqI with obesity in the Bangladeshi population." *PLOS One* 20(11), 2025, e0337523.
 DOI: [10.1371/journal.pone.0337523](https://doi.org/10.1371/journal.pone.0337523) · Europe PMC: [PMC12633872](https://europepmc.org/article/PMC/PMC12633872)
 
+## Important
+
+Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
+
 ## Dataset
 
 `pone.0337523.s002.xlsx` has two sheets, `Cases` (C1–C124) and `Controls` (CON1–CON126), with the columns Age, Total cholesterol, Triglyceride, HDL-C, LDL-C, serum-vit D and VDR. `PLOS-One-2025-PMC12633872-10.1371--journal.pone.0337523-vitamin-d-receptor-obesity.csv` is a transcription of both sheets (`transcribe.py`).
@@ -202,7 +206,3 @@ cd rngdetect_replay_kit && python replay.py
 ```
 
 **Funding stated** (Funding statement). "This study was funded by the North South University Conference Travel and Research Grant (CTRG-22-SHLS-08). The funders had no role in study design, data collection and analysis, decision to publish, or preparation of the manuscript."
-
-## Important
-
-Findings discussed in this README file are presented for informational purposes only. Nothing shown or expressed is intended to be an accusation of misconduct against any party, nor should be used in place of an independent investigation by responsible authorities. We believe the material included here is accurate; however, this material has not been independently verified, audited, or tested. We cannot and do not guarantee that it is error-free. Everything here is based on publicly available information, which may be incomplete or in error. Additional information, such as raw data or clarification by the authors, could affect the information presented and any concerns expressed. So far as we know, none of the authors involved in the production of this material have any financial conflicts of interest with the research or researchers discussed.
